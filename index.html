@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FlowSpace - A smart productivity and task management application.">
+
+    <title>FlowSpace | Smart Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">F</div>
+            <span>flowspace<span class="brand-dot">.</span></span>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link active" data-page="overview">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="#myTasks" class="nav-link" data-page="myTasks">
+                <span>☷</span> My Tasks
+            </a>
+        </nav>
+
+        <div class="sidebar-note">
+            <span class="note-icon">✦</span>
+            <h3>Stay in flow.</h3>
+            <p>Small steps today lead to big results tomorrow.</p>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">S</div>
+            <div>
+                <strong>My Workspace</strong>
+                <small>Personal Planner</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <!-- OVERVIEW PAGE -->
+        <section id="overview" class="page-section active-page">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PRODUCTIVITY SPACE</p>
+                    <h1>Good things take focus.</h1>
+                    <p class="topbar-subtitle">
+                        Organize your priorities and make today count.
+                    </p>
+                </div>
+
+                <div class="date-box">
+                    <span>✧</span>
+                    <div id="currentDate">Today</div>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <span class="stat-icon">▤</span>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                    <p>Tasks in your workspace</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>In Progress</span>
+                        <span class="stat-icon">◷</span>
+                    </div>
+                    <h2 id="activeTasks">0</h2>
+                    <p>Tasks waiting for action</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <span class="stat-icon">✓</span>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <p>Tasks successfully finished</p>
+                </article>
+
+            </section>
+
+            <section class="progress-card">
+                <div class="progress-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PROGRESS</p>
+                        <h2>Keep moving forward</h2>
+                    </div>
+
+                    <strong id="progressPercent">0%</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <p id="progressText">
+                    Start adding tasks to track your progress.
+                </p>
+            </section>
+
+            <section class="overview-summary">
+                <div>
+                    <p class="eyebrow">WORKSPACE SUMMARY</p>
+                    <h2>Your productivity at a glance</h2>
+                    <p>Keep track of your tasks and stay focused on your goals.</p>
+                </div>
+
+                <button type="button" class="primary-btn" id="goToTasks">
+                    View My Tasks →
+                </button>
+            </section>
+
+        </section>
+
+
+        <!-- MY TASKS PAGE -->
+        <section id="myTasks" class="page-section">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL TASK LIST</p>
+                    <h1>My Tasks</h1>
+                    <p class="topbar-subtitle">
+                        Plan, organize and complete your daily goals.
+                    </p>
+                </div>
+
+                <button type="button" class="reminder-btn" id="enableNotifications">
+                    🔔 Enable Reminders
+                </button>
+            </header>
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PLAN YOUR DAY</p>
+                    <h2>Manage Tasks</h2>
+                </div>
+
+                <span class="task-counter" id="taskCount">0 tasks</span>
+            </div>
+
+            <form id="taskForm" class="task-form">
+
+                <div class="input-group">
+                    <label for="taskInput">Task name</label>
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What would you like to accomplish?"
+                        maxlength="120"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="taskDate">Due date</label>
+                    <input type="date" id="taskDate">
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    + Add Task
+                </button>
+
+            </form>
+
+            <div class="task-toolbar">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search your tasks..."
+                    aria-label="Search tasks">
+
+                <div class="filter-buttons">
+
+                    <button type="button" class="filter-btn active" data-filter="all">
+                        All
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="active">
+                        Active
+                    </button>
+
+                    <button type="button" class="filter-btn" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="task-list" id="taskList" aria-live="polite">
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">✦</div>
+                    <h3>Your space is ready</h3>
+                    <p>Add your first task and start building momentum.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+        <footer class="footer">
+            <p>Designed for focus. Built for progress.</p>
+            <span>FlowSpace © 2026</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
